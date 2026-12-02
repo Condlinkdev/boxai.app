@@ -27,8 +27,9 @@
   var f = document.getElementById('vform'); if (!f) return;
   var API = 'https://assistente-site.condlink.com.br/api/lead';
   var KITS = {
+    'a': { nome: 'Kit 3 · Controle de acesso Condlink (proposta)', modulos: ['Acesso Facial'] },
     '1': { nome: 'Kit 1 · Imagens, Publicidades e Anúncios', modulos: ['Multimídia'] },
-    '3': { nome: 'Kit 2 · Completo: a TV e a porta', modulos: ['Acesso Facial Multimídia Comunica'] },
+    '3': { nome: 'Kit 2 · Completo: Comunicação + acesso facial', modulos: ['Acesso Facial Multimídia Comunica'] },
     'p': { nome: 'Parceiro: troca ou loja nova', modulos: ['Acesso Facial Multimídia Comunica'] }
   };
   var NOMES = { kit: 'o que você quer', qtd: 'a quantidade', nome: 'o seu nome', empresa: 'a loja ou empresa', segmento: 'o tipo de negócio',

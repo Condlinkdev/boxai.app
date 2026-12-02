@@ -117,6 +117,7 @@
 @media(max-width:900px){.vendas .vatalhos,.vendas .kits2,.vendas .vtrilhas{grid-template-columns:1fr}}
 .vendas .vform label[hidden]{display:none}
 /* 28/11 (Dr. Leads): orientação inicial no setup, modalidade numa linha separada, foto opcional */
+.vendas .vnaoinc{display:block;font:700 13px/1.45 var(--font);color:#fff;margin-top:4px}
 .vendas .vorient{font-size:13px;line-height:1.45;color:var(--muted)}
 .vendas .vmodal{font:700 13px var(--font);letter-spacing:.4px;color:var(--amber)}
 .vendas .vfoto{grid-column:1/-1;font-size:14px;color:var(--muted);margin:0}
@@ -170,3 +171,17 @@
 .vendas .vtroca dd b.vneutro{color:var(--paper)}
 /* 28/11: moldura verde-água na ilustração da porta, para iluminar a foto escura */
 .vendas .vporta figure img{border:3px solid var(--mint);padding:6px;background:#102d35;box-shadow:0 0 32px #8bebcf40}
+/* 01/12/2026: Kit 3 · Controle de acesso Condlink (sem televisão), pareceres do Dr. Leads no card #51 */
+.vendas .ka{--kc:#34d399}
+.vendas .vatalhos{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.vendas .kits3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.vendas .vfluxos{display:grid;gap:14px;margin-top:20px}
+.vendas .vfluxo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#102d35;border:1px solid #739b9d37;border-left:5px solid var(--kc,#34d399);border-radius:14px;padding:16px 18px}
+.vendas .vfluxo-depois{--kc:#38bdf8;opacity:.92}
+.vendas .vpasso{display:grid;gap:2px;background:#0b2228;border:1px solid #739b9d45;border-radius:10px;padding:10px 14px;font:700 17px var(--font);color:var(--paper)}
+.vendas .vpasso small{font:400 13px/1.35 var(--font);color:var(--muted);max-width:240px}
+.vendas .vpasso.vok2{border-color:#34d399;color:#8bebcf}
+.vendas .vseta{font-size:22px;color:var(--muted)}
+.vendas .vquando{width:100%;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:900px){.vendas .kits3{grid-template-columns:1fr}.vendas .vseta{transform:rotate(90deg)}.vendas .vfluxo{flex-direction:column;align-items:stretch}}
+.vendas .kits2 .vsem{display:block;margin-top:6px;font:400 14px/1.45 var(--font);color:var(--muted)}
