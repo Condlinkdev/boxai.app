@@ -62,6 +62,44 @@
     erro.textContent = 'Confira ' + lista.join(', ') + '.'; erro.hidden = false; ok.hidden = true;
   }
   f.addEventListener('input', function () { requestId = null; });
+
+  // Máscara do WhatsApp, a mesma do "Fale com a gente" da home (dist/contato.js), card #56:
+  // (11) 91234-5678, +55 opcional, e o cursor fica no lugar certo ao digitar e ao apagar.
+  function formatarFone(valor) {
+    var digitos = valor.replace(/\D/g, '');
+    var pais = valor.trim().indexOf('+55') === 0 || (digitos.length > 11 && digitos.indexOf('55') === 0);
+    if (pais) digitos = digitos.slice(2);
+    digitos = digitos.slice(0, 11);
+    var prefixo = pais ? '+55 ' : '';
+    if (!digitos) return pais ? '+55' : '';
+    if (digitos.length <= 2) return prefixo + '(' + digitos;
+    var local = digitos.slice(2), corte = digitos.length > 10 ? 5 : 4;
+    return prefixo + '(' + digitos.slice(0, 2) + ') ' + local.slice(0, corte) + (local.length > corte ? '-' + local.slice(corte) : '');
+  }
+  var foneCampo = f.elements.whatsapp, foneAnterior = foneCampo ? foneCampo.value : '';
+  if (foneCampo) foneCampo.addEventListener('input', function (event) {
+    var bruto = foneCampo.value;
+    var cursor = foneCampo.selectionStart == null ? bruto.length : foneCampo.selectionStart;
+    var digitosAntes = bruto.slice(0, cursor).replace(/\D/g, '').length;
+    if (event.inputType === 'deleteContentBackward' && bruto.replace(/\D/g, '').length === foneAnterior.replace(/\D/g, '').length && digitosAntes > 0) {
+      // Revisão da Nandini (#57): com "+55" na frente, apagar um separador não pode perder o país
+      // (senão o 55 vira DDD: "+55 (11) 9123" virava "(55) 1912-3").
+      var d = bruto.replace(/\D/g, ''), comPais = bruto.trim().charAt(0) === '+';
+      if (comPais && digitosAntes <= 2) {
+        // Apagar logo depois de "+55 (" tira o país inteiro, em vez de um 5 só (que trocava o DDD
+        // sem a pessoa perceber: "(51) 1912-3"). Revisão da Nandini (#57).
+        bruto = d.slice(2); digitosAntes = 0;
+      } else {
+        bruto = (comPais ? '+' : '') + d.slice(0, digitosAntes - 1) + d.slice(digitosAntes); digitosAntes--;
+      }
+    }
+    foneCampo.value = formatarFone(bruto);
+    var caret = 0, conta = 0;
+    while (caret < foneCampo.value.length && conta < digitosAntes) { if (/\d/.test(foneCampo.value[caret])) conta++; caret++; }
+    if (cursor === bruto.length) caret = foneCampo.value.length;
+    foneCampo.setSelectionRange(caret, caret);
+    foneAnterior = foneCampo.value;
+  });
   f.addEventListener('submit', function (e) {
     e.preventDefault(); if (enviando) return;
     var v = function (n) { return f.elements[n].value.trim(); };
